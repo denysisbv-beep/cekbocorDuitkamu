@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan pakai Cek Bocor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1020);--ink:light-dark(#0f172a,#e8ecf7);--mut:light-dark(#526077,#9aa6c0);--pri:#2f6bff;--pri2:light-dark(#e8efff,#16224a);--card:light-dark(#f4f6fb,#131b33);--line:light-dark(#e3e8f2,#243056);--or:#ff7a45;--bad:#e5484d;--good:#12b76a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--pri)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1040px;margin:0 auto}
+header{background:linear-gradient(160deg,#2f6bff,#1747c9);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 14px;font-weight:700}
+header p{margin:0 0 14px;font-size:17px;max-width:34em;opacity:.95}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#1747c9;font-weight:600;text-decoration:none;margin-top:6px}
+.go:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.url{font-size:14px;opacity:.85;word-break:break-all;margin-top:10px}
+/* gambar HP */
+.ph{width:min(280px,100%);margin:0 auto;background:#0c1225;border-radius:36px;padding:10px;box-shadow:0 24px 50px rgba(5,20,70,.45)}
+.sc{background:#f4f6fb;border-radius:28px;overflow:hidden;color:#0f172a;font-size:12px;position:relative}
+.sc .tp{display:flex;align-items:center;gap:6px;padding:14px 14px 6px;font-weight:700;font-size:13px}
+.sc .tp i{width:20px;height:20px;border-radius:50%;background:#2f6bff}
+.sc .tp span{margin-left:auto;font-weight:500;font-size:10px;color:#526077}
+.hero{margin:6px 12px;background:linear-gradient(150deg,#2f6bff,#5b8cff);color:#fff;border-radius:18px;padding:12px}
+.hero small{opacity:.85;font-size:10px}.hero b{display:block;font-size:20px}
+.hs{display:flex;justify-content:space-between;font-size:10px;margin-top:6px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 12px;text-align:center;font-size:9.5px;font-weight:500}
+.tl span::before{content:"";display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 3px;background:var(--c)}
+.rw{margin:4px 12px;background:#fff;border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between;font-size:10.5px}
+.nv{display:flex;justify-content:space-around;align-items:center;background:#fff;padding:8px 4px 12px;margin-top:10px;font-size:9px;color:#526077}
+.nv .fab{width:40px;height:40px;border-radius:50%;background:#2f6bff;color:#fff;font-size:24px;line-height:38px;text-align:center;margin-top:-22px;box-shadow:0 6px 14px rgba(47,107,255,.5)}
+.pin{position:absolute;background:var(--or);color:#fff;font-weight:700;font-size:10px;border-radius:999px;padding:2px 8px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+/* isi */
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{flex:none;padding:8px 14px;border-radius:999px;background:var(--pri2);text-decoration:none;font-size:14px;font-weight:500}
+h2{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:40em}
+section+section{border-top:1px solid var(--line)}
+section.alt{background:var(--card)}
+ol.st{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+ol.st li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;max-width:46em}
+ol.st li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;display:grid;place-items:center}
+ol.st li p{margin:5px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:20px}
+section.alt .box{background:var(--bg)}
+.box h3{margin:0 0 10px;font-size:18px}
+.tip{margin-top:18px;padding:14px 16px;border-radius:16px;background:light-dark(#fff3ec,#2a1a12);max-width:46em}
+.tip b{color:var(--or)}
+.k{display:inline-block;padding:0 8px;border-radius:8px;background:var(--pri2);font-weight:600;white-space:nowrap}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.tag{padding:4px 12px;border-radius:999px;font-weight:600;font-size:14px}
+.tag.b{background:light-dark(#fde8e8,#3a1517);color:var(--bad)}.tag.p{background:light-dark(#fff4d6,#33290d);color:#b7791f}
+.mean{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 18px}
+.mean div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mean b{display:block;font-size:17px;color:var(--pri)}
+details{border-bottom:1px solid var(--line);max-width:52em}
+summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px;list-style-position:outside}
+details p{margin:0 0 14px;color:var(--mut)}
+footer{background:#1747c9;color:#fff;text-align:center}
+footer a{color:#fff}
+@media(max-width:720px){header .in{grid-template-columns:1fr}.ph{width:min(250px,80%)}}
+@media(min-width:900px){nav.scroll{justify-content:center}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div>
+   <h1>Cara pakai Cek Bocor</h1>
+   <p>Cukup 3 kebiasaan: isi gaji sekali, catat setiap keluar uang, lalu lihat Laporan seminggu sekali. Aplikasi yang menunjukkan bagian mana yang bocor.</p>
+   <p>Mulai dari langkah 1 di bawah. Setiap langkah cuma butuh satu sampai dua menit.</p>
+   <a class="go" href="./">Buka aplikasinya</a>
+  </div>
+  <div class="ph" aria-label="Gambar layar Beranda aplikasi Cek Bocor">
+   <div class="sc">
+    <div class="tp"><i></i>CekBocor<span>1 Des – 31 Des</span></div>
+    <div class="hero"><small>Sisa uang siklus ini</small><b>Rp6.840.000</b><div class="hs"><span>Masuk 8 jt</span><span>Keluar 1,2 jt</span><span>Jatah/hari 228 rb</span></div></div>
+    <div class="tl"><span style="--c:#2f6bff33">Catat</span><span style="--c:#ff7a4533">Scan struk</span><span style="--c:#8b5cf633">Laporan</span><span style="--c:#12b76a33">Target</span></div>
+    <div class="rw"><span>Contoh: makan siang</span><b>-Rp45.000</b></div>
+    <div class="rw"><span>Contoh: Indomaret</span><b>-Rp120.000</b></div>
+    <div class="nv"><span>Beranda</span><span>Laporan</span><span class="fab">+</span><span>Target</span><span>Atur</span></div>
+    <span class="pin" style="right:12px;bottom:64px">Tombol + untuk mencatat</span>
+    <span class="pin" style="left:12px;top:46px">Sisa uangmu</span>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Isi panduan">
+ <a href="#pasang">Pasang</a><a href="#mulai">Mulai</a><a href="#catat">Catat</a><a href="#struk">Scan struk</a><a href="#beranda">Beranda</a><a href="#laporan">Laporan</a><a href="#target">Target</a><a href="#pindah">Pindah HP</a><a href="#tanya">Tanya jawab</a>
+</nav>
+
+<main>
+<section class="band" id="pasang"><div class="in">
+ <h2>1. Pasang di layar utama HP</h2>
+ <p class="lead">Supaya bisa dibuka seperti aplikasi biasa, tanpa mengetik alamat lagi. Buka linknya dulu, lalu ikuti cara sesuai HP-mu.</p>
+ <div class="two">
+  <div class="box"><h3>HP Android (Chrome)</h3>
+   <ol class="st"><li><p>Buka link aplikasi di <b>Chrome</b>.</p></li><li><p>Tekan tombol titik tiga <span class="k">⋮</span> di kanan atas.</p></li><li><p>Pilih <span class="k">Instal aplikasi</span> atau <span class="k">Tambahkan ke layar utama</span>.</p></li><li><p>Ikon Cek Bocor muncul di layar HP. Mulai sekarang buka dari ikon itu.</p></li></ol></div>
+  <div class="box"><h3>iPhone (Safari)</h3>
+   <ol class="st"><li><p>Buka link aplikasi di <b>Safari</b>, bukan dari dalam WhatsApp atau Instagram.</p></li><li><p>Tekan tombol Bagikan (kotak dengan panah ke atas) di bawah layar.</p></li><li><p>Geser ke bawah, pilih <span class="k">Tambah ke Layar Utama</span>, lalu <span class="k">Tambah</span>.</p></li><li><p>Buka Cek Bocor dari ikon di layar HP.</p></li></ol></div>
+ </div>
+ <p class="tip"><b>Penting:</b> catatanmu disimpan di browser yang kamu pakai. Kalau hari ini buka dari ikon lalu besok dari Chrome biasa atau dari link di WhatsApp, isinya bisa terlihat kosong. Biasakan selalu buka dari ikon yang sama.</p>
+</div></section>
+
+<section class="band alt" id="mulai"><div class="in">
+ <h2>2. Pertama kali buka: isi gaji, hapus contoh</h2>
+ <p class="lead">Saat pertama dibuka, aplikasi sudah berisi data contoh (gaji 8 juta, makan siang, Indomaret, target umroh) supaya kelihatan cara kerjanya. Ini bukan datamu. Ganti dulu dengan punyamu.</p>
+ <ol class="st">
+  <li><p>Tekan <span class="k">Atur</span> di menu bawah paling kanan.</p></li>
+  <li><p>Isi <b>Gaji atau pemasukan tetap per bulan</b>. Ketik angkanya saja tanpa titik, misalnya 5000000.</p></li>
+  <li><p>Isi <b>Tanggal gajian</b>, misalnya 25. Satu bulan di aplikasi dihitung dari tanggal gajian ke tanggal gajian berikutnya.</p></li>
+  <li><p>Tekan <span class="k">Simpan</span>.</p></li>
+  <li><p>Gulir ke paling bawah halaman Atur, tekan tombol merah <span class="k">Hapus data contoh</span>. Sekarang aplikasi mulai dari nol dengan datamu.</p></li>
+ </ol>
+ <p class="tip"><b>Dapat bonus atau uang tambahan?</b> Di halaman Atur ada kolom <b>Pemasukan tambahan bulan ini</b>. Isi nominalnya lalu tekan Tambah. Jangan ubah gaji tetapnya.</p>
+</div></section>
+
+<section class="band" id="catat"><div class="in">
+ <h2>3. Catat setiap keluar uang</h2>
+ <p class="lead">Ini kebiasaan paling penting. Makin rajin dicatat, makin tepat laporannya. Yang kecil seperti gorengan dan parkir juga dicatat.</p>
+ <ol class="st">
+  <li><p>Tekan tombol bulat biru <span class="k">+</span> di tengah bawah layar.</p></li>
+  <li><p>Ketik <b>Jumlah</b>, misalnya 15000. Titik ribuan muncul sendiri.</p></li>
+  <li><p>Pilih <b>Kategori</b> dengan mengetuk salah satu ikon: Makan di luar, Belanja harian, Jajan kecil, Transportasi, Tagihan & cicilan, Hiburan & langganan, Kesehatan, atau Lainnya.</p></li>
+  <li><p>Boleh isi <b>Catatan</b> (misalnya "kopi depan kantor"). Kalau lupa mencatat kemarin, ganti <b>Tanggal</b>-nya.</p></li>
+  <li><p>Tekan <span class="k">Simpan</span>. Catatan muncul di Beranda.</p></li>
+ </ol>
+ <p class="tip"><b>Salah ketik?</b> Ketuk catatannya di Beranda. Kamu bisa mengubah jumlah, kategori, atau tanggal, lalu tekan Simpan perubahan. Untuk menghapus, tekan Hapus catatan ini.</p>
+</div></section>
+
+<section class="band alt" id="struk"><div class="in">
+ <h2>4. Malas mengetik? Scan struk</h2>
+ <p class="lead">Aplikasi bisa membaca total belanja dari foto struk. Bacanya di HP sendiri, fotonya tidak dikirim ke mana pun.</p>
+ <ol class="st">
+  <li><p>Di Beranda, tekan <span class="k">Scan struk</span>.</p></li>
+  <li><p>Ambil foto struk dengan kamera atau pilih dari galeri.</p></li>
+  <li><p>Tunggu tulisan <b>Membaca struk ...%</b> selesai. Pertama kali agak lama (bisa sampai 1 menit) karena aplikasi menyiapkan pembaca struk. Berikutnya lebih cepat.</p></li>
+  <li><p>Jumlah dan kategori terisi sendiri. <b>Cek dulu angkanya</b>, ubah kalau kurang pas.</p></li>
+  <li><p>Tekan <span class="k">Simpan</span>.</p></li>
+ </ol>
+ <p class="tip"><b>Supaya terbaca:</b> foto di tempat terang, struk diluruskan dan tidak terlipat, bagian TOTAL ikut masuk foto. Kalau tetap tidak terbaca, ketik saja jumlahnya sendiri.</p>
+</div></section>
+
+<section class="band" id="beranda"><div class="in">
+ <h2>5. Arti angka di Beranda</h2>
+ <p class="lead">Kotak biru di atas menunjukkan kondisi uangmu dari gajian terakhir sampai hari ini.</p>
+ <div class="mean">
+  <div><b>Sisa uang</b>Gaji ditambah pemasukan tambahan, dikurangi semua yang sudah dicatat. Kotak berubah merah kalau sudah minus.</div>
+  <div><b>Masuk dan Keluar</b>Total uang masuk dan total pengeluaran yang tercatat bulan ini.</div>
+  <div><b>Jatah/hari</b>Batas aman belanja per hari supaya sisa uang cukup sampai gajian berikutnya.</div>
+ </div>
+ <p>Kalau hari ini belum ada catatan, muncul pengingat kuning "Belum ada catatan hari ini". Pengingat ini hanya muncul saat aplikasi dibuka, tidak muncul sebagai notifikasi HP.</p>
+</div></section>
+
+<section class="band alt" id="laporan"><div class="in">
+ <h2>6. Laporan: lihat uangmu bocor di mana</h2>
+ <p class="lead">Tekan <span class="k">Laporan</span> di menu bawah. Lihat seminggu sekali sudah cukup.</p>
+ <ol class="st">
+  <li><p><b>Uangmu lari ke mana</b>: lingkaran warna-warni yang menunjukkan bagian terbesar pengeluaranmu.</p></li>
+  <li><p><b>Perkiraan akhir siklus</b>: kalau kotaknya merah, dengan kebiasaan sekarang uangmu akan habis sebelum gajian.</p></li>
+  <li><p><b>Bagian yang bocor dan sarannya</b> (paling bawah): setiap kategori dibandingkan dengan batas wajar dari gaji. Di sini juga ada saran hemat dan perkiraan berapa yang bisa dihemat.</p></li>
+ </ol>
+ <div class="tags"><span class="tag b">Bocor</span><span class="tag p">Pantau</span></div>
+ <p style="max-width:46em;margin:0">Tanda <b style="color:var(--bad)">Bocor</b> berarti kategori itu jauh di atas batas wajar dan paling perlu dikurangi. <b style="color:#b7791f">Pantau</b> berarti sedikit di atas batas. Kategori tanpa tanda masih aman.</p>
+ <p class="tip"><b>Bulan lalu:</b> tekan panah <span class="k">‹</span> di atas Laporan untuk melihat bulan sebelumnya, atau ketuk batang di grafik Perbandingan per bulan. Perbandingan baru terisi setelah lewat satu kali gajian.</p>
+</div></section>
+
+<section class="band" id="target"><div class="in">
+ <h2>7. Nabung untuk target</h2>
+ <p class="lead">Untuk motor, mobil, umroh, atau impian lain. Aplikasi menghitung kira-kira berapa bulan lagi tercapai.</p>
+ <ol class="st">
+  <li><p>Tekan <span class="k">Target</span> di menu bawah.</p></li>
+  <li><p>Di kotak <b>Tambah target</b>, isi nama (misalnya "Motor baru"), pilih jenis, isi nominal, lalu tekan <span class="k">Tambah target</span>.</p></li>
+  <li><p>Setiap kali menabung, ketik nominalnya di kolom <b>Nominal ditabung</b> pada target itu, lalu tekan <span class="k">Tabung</span>.</p></li>
+  <li><p>Saat terkumpul penuh, muncul ucapan selamat dan tombol <span class="k">Bagikan</span> untuk dikirim ke keluarga.</p></li>
+ </ol>
+ <p class="tip"><b>Hati-hati:</b> tombol Hapus di target langsung menghapus tanpa bertanya lagi.</p>
+</div></section>
+
+<section class="band alt" id="pindah"><div class="in">
+ <h2>8. Simpan cadangan dan pindah HP</h2>
+ <p class="lead">Data hanya ada di HP-mu. Buat cadangan sebulan sekali, dan wajib sebelum ganti HP atau reset HP.</p>
+ <ol class="st">
+  <li><p>Buka <span class="k">Atur</span>, cari kotak <b>Pindah HP atau cadangkan data</b>.</p></li>
+  <li><p>Tekan <span class="k">Unduh file cadangan</span>, lalu simpan atau kirim filenya ke WhatsApp, email, atau Google Drive milikmu.</p></li>
+  <li><p>Di HP baru, buka Cek Bocor, masuk Atur, tekan <span class="k">Pulihkan dari file</span>, lalu pilih file cadangan tadi.</p></li>
+  <li><p>Kalau HP baru sudah ada catatan, aplikasi meminta kamu memilih file yang sama sekali lagi sebagai tanda yakin, karena data lama akan diganti.</p></li>
+ </ol>
+</div></section>
+
+<section class="band" id="tanya"><div class="in">
+ <h2>Tanya jawab</h2>
+ <p class="lead">Hal yang paling sering membuat bingung.</p>
+ <details><summary>Kok baru buka sudah ada angka dan catatan?</summary><p>Itu data contoh. Isi gajimu di Atur, lalu tekan Hapus data contoh di bagian bawah halaman Atur (lihat langkah 2).</p></details>
+ <details><summary>Catatanku hilang semua, kenapa?</summary><p>Biasanya karena dibuka dari tempat lain: browser berbeda, link dari WhatsApp, atau mode samaran (incognito). Coba buka lagi dari ikon di layar HP. Data juga bisa hilang kalau riwayat atau data browser dihapus, karena itu buat cadangan rutin.</p></details>
+ <details><summary>Kenapa Sisa uang minus atau merah?</summary><p>Pengeluaran yang dicatat sudah lebih besar dari gaji bulan ini. Cek juga apakah gaji sudah diisi dengan benar di Atur, karena kalau gaji masih nol, sisa uang pasti minus.</p></details>
+ <details><summary>Apa itu "siklus"?</summary><p>Satu bulan versi aplikasi, dihitung dari tanggal gajian sampai sehari sebelum gajian berikutnya. Kalau gajian tanggal 25, siklusnya 25 Desember sampai 24 Januari.</p></details>
+ <details><summary>Laporan masih kosong.</summary><p>Laporan butuh catatan di siklus ini. Catat beberapa pengeluaran dulu, laporan langsung terisi.</p></details>
+ <details><summary>Perlu internet?</summary><p>Perlu saat pertama kali membuka dan saat pertama kali scan struk. Setelah itu aplikasi tetap bisa dipakai tanpa internet.</p></details>
+ <details><summary>Ada notifikasi pengingat di HP?</summary><p>Belum. Pengingat hanya muncul di Beranda saat aplikasi dibuka. Tips: pasang alarm harian di HP, misalnya jam 9 malam, untuk mencatat pengeluaran hari itu.</p></details>
+ <details><summary>Scan struk salah baca angka.</summary><p>Ulangi dengan foto yang lebih terang dan lurus, atau ubah angkanya langsung sebelum menekan Simpan. Angka yang tersimpan selalu angka yang terlihat di kolom Jumlah.</p></details>
+ <details><summary>Apakah dataku aman?</summary><p>Semua catatan dan foto struk hanya disimpan dan diproses di HP-mu. Tidak ada akun, tidak ada data yang dikirim ke server.</p></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <p style="margin:0 0 12px;font-weight:600">Siap mulai? Buka aplikasi, isi gaji, catat pengeluaran pertamamu hari ini.</p>
+ <a class="go" href="./">Buka Cek Bocor</a>
+</div></footer>
+</body>
+</html>
